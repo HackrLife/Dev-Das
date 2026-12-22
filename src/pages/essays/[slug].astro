@@ -1,0 +1,8 @@
+---
+import Article from '../../components/Article.astro';
+export function getStaticPaths() {
+  const files = import.meta.glob('../../essays/*.md', { eager: true }) as Record<string, any>;
+  return Object.entries(files).map(([path, page]) => ({ params: { slug: path.split('/').pop()!.replace('.md', '') }, props: { page } }));
+}
+---
+<Article page={Astro.props.page} home="/essays" />

@@ -3,14 +3,12 @@ import Base from '../../layouts/Base.astro';
 import List from '../../components/List.astro';
 import { feed } from '../../data/work';
 // Finished papers first, then the ones still being written.
-const papers = feed.filter((p) => p.type === 'Paper').sort((a, b) => Number(!a.href) - Number(!b.href));
-const essays = feed.filter((p) => p.type === 'Essay');
+const posts = feed.filter((p) => p.type === 'Paper').sort((a, b) => Number(!a.href) - Number(!b.href));
 ---
-<Base title="Papers and essays | Dev Das" description="Working papers, methods and essays on AI agents, evaluation, labour and growth." here="/papers">
+<Base title="Papers | Dev Das" description="Working papers and methods on revenue systems, AI agents, evaluation and labour." here="/papers">
   <div class="wrap feedwrap">
-    <h1 class="title">Papers and essays</h1>
-    <p class="intro">Papers set out a method or an argument in full. Essays are shorter and written for people building with AI now.</p>
-    <List title="Papers" posts={papers} label="Load more papers" />
-    <List title="Essays" posts={essays} label="Load more essays" />
+    <h1 class="title">Papers</h1>
+    <p class="intro">Each one sets out a method or an argument in full, with its working.</p>
+    <List posts={posts} label="Load more papers" />
   </div>
 </Base>

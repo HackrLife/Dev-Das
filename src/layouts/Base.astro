@@ -53,7 +53,6 @@ a.card:hover { text-decoration: none; border-color: #8a94a3; box-shadow: 0 6px 2
 .list { padding: 40px 0 0; }
 .list .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 14px; border-bottom: 1px solid #15181c; }
 .list h2 { margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1.2; }
-.list .count { color: #59616b; font-size: 15px; }
 .list ul { margin: 0; padding: 0; list-style: none; }
 .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 28px; padding: 16px 0; border-bottom: 1px solid #d5dae0; color: #15181c; }
 .row[hidden], li[hidden] { display: none; }
@@ -87,7 +86,8 @@ a.row:hover strong { text-decoration: underline; }
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; column-gap: 26px">
 <a href="/" class="nav" aria-current={here === "/" ? "page" : undefined}>CV</a>
 <a href="/portfolio" class="nav" aria-current={here === "/portfolio" ? "page" : undefined}>Portfolio</a>
-<a href="/papers" class="nav" aria-current={here === "/papers" ? "page" : undefined}>Papers and essays</a>
+<a href="/papers" class="nav" aria-current={here === "/papers" ? "page" : undefined}>Papers</a>
+<a href="/essays" class="nav" aria-current={here === "/essays" ? "page" : undefined}>Essays</a>
 </nav>
 </div>
 </header>

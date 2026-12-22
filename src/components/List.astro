@@ -1,11 +1,11 @@
 ---
 import type { Post } from '../data/work';
 import Row from './Row.astro';
-interface Props { title: string; posts: Post[]; step?: number; label: string; count?: boolean }
-const { title, posts, step = 15, label, count = false } = Astro.props;
+interface Props { title?: string; posts: Post[]; step?: number; label: string; }
+const { title, posts, step = 15, label } = Astro.props;
 ---
 <section class="list" data-step={step}>
-  <div class="top"><h2>{title}</h2>{count && <span class="count">{posts.length}</span>}</div>
+  {title && <div class="top"><h2>{title}</h2></div>}
   <ul>{posts.map((p, i) => <Row p={p} hidden={i >= step} />)}</ul>
   {posts.length > step && <button type="button" class="more">{label}</button>}
 </section>

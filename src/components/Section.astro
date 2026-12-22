@@ -7,9 +7,9 @@ const { title, meta, description, intro, groups } = Astro.props;
 ---
 <Base title={meta} description={description} here="/portfolio">
   <div class="wrap">
-    <a class="back" href="/portfolio">Portfolio</a>
+    <div class="head"><a class="back" href="/portfolio">Portfolio</a>
     <h1 class="title">{title}</h1>
-    <p class="intro">{intro}</p>
+    <p class="intro">{intro}</p></div>
     {groups.map((g) => (
       <section class="group">
         <h2>{g.title}</h2>

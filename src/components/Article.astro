@@ -20,7 +20,7 @@ const next = [...live.slice(at + 1), ...live.slice(0, Math.max(at, 0))];
     <h1 class="title">{title}</h1>
     <p class="intro">{sub}</p>
     <p class="by">Dev Das{post && `. ${post.label}${post.when && post.when !== 'Ongoing' ? `, ${post.when}` : ''}`}</p>
-    {post?.draw && <div class="fig" aria-hidden="true" set:html={art(post.draw)} />}
+    {post?.draw && <div class="fig dw" aria-hidden="true" set:html={art(post.draw)} />}
     <div class="prose"><Content /></div>
     <List title={`More ${name.toLowerCase()}`} posts={next} step={5} label={`Load more ${name.toLowerCase()}`} />
     <a class="back end" href={home}>Back to {name.toLowerCase()}</a>

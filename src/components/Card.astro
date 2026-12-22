@@ -6,7 +6,7 @@ const { w } = Astro.props;
 const Tag = w.href ? 'a' : 'div';
 ---
 <Tag class="card" href={w.href}>
-  <span class="shot" aria-hidden="true" set:html={art(w.draw)} />
+  <span class="shot dw" aria-hidden="true" set:html={art(w.draw)} />
   <span class="copy">
     <span class="kind">{w.kind}</span>
     <strong>{w.name}</strong>

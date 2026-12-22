@@ -10,7 +10,7 @@ const opening = (href?: string) => {
   const text = page.rawContent().split(/\n\s*\n/).map((x: string) => x.trim()).filter((x: string) => x && !/^([#>|!`<\-*]|\d+\.|\[!)/.test(x)).slice(0, 6).join(' ')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\\([*_])/g, '$1').replace(/(\*\*|__)/g, '').replace(/(^|\W)[_*]([^_*]+)[_*](?=\W|$)/g, '$1$2').replace(/\s+/g, ' ');
   let out = '';
-  for (const part of text.match(/[^.?!]+[.?!]+["”’)]*(\s|$)/g) ?? []) { if (out && (out + part).split(' ').length > 80) break; out += part; }
+  for (const part of text.split(/(?<=[.?!]["”’)]*)\s+(?=["“‘]?[A-Z])/)) { if (!/[.?!]["”’)]*$/.test(part) || (out && (out + part).split(' ').length > 80)) break; out += part + ' '; }
   return out.trim();
 };
 ---

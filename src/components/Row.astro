@@ -1,0 +1,9 @@
+---
+import type { Post } from '../data/work';
+interface Props { p: Post; hidden?: boolean }
+const { p, hidden = false } = Astro.props;
+const Tag = p.href ? 'a' : 'div';
+const kind = p.label === 'Essay' ? '' : p.label;
+const when = [kind, p.when === 'Ongoing' ? '' : p.when].filter(Boolean).join(', ');
+---
+<li hidden={hidden}><Tag class="row" href={p.href}><span class="what"><strong>{p.title}</strong>{p.text}</span><span class="when">{when}</span></Tag></li>

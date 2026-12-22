@@ -1,47 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
+import List from '../../components/List.astro';
 import { feed } from '../../data/work';
-import { art } from '../../data/art';
-// The opening lines of each piece, taken from the piece itself.
-const files = import.meta.glob('../../papers/*.md', { eager: true }) as Record<string, any>;
-const opening = (href?: string) => {
-  const page = files[`../../papers/${href?.split('/').pop()}.md`];
-  if (!page) return '';
-  // Stay inside the first section, so lines are never joined across a heading.
-  const text = page.rawContent().trim().replace(/^#.*\n/, '').split(/\n#{2,} /)[0].split(/\n\s*\n/).map((x: string) => x.trim()).filter((x: string) => x && !/^([#>|!`<\-*]|\d+\.|\[!)/.test(x)).slice(0, 6).join(' ')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\\([*_])/g, '$1').replace(/(\*\*|__)/g, '').replace(/(^|\W)[_*]([^_*]+)[_*](?=\W|$)/g, '$1$2').replace(/\s+/g, ' ');
-  let out = '';
-  for (const part of text.split(/(?<=[.?!]["”’)]*)\s+(?=["“‘]?[A-Z])/)) { if (!/[.?!]["”’)]*$/.test(part) || (out && (out + part).split(' ').length > 80)) break; out += part + ' '; }
-  return out.trim();
-};
+// Finished papers first, then the ones still being written.
+const papers = feed.filter((p) => p.type === 'Paper').sort((a, b) => Number(!a.href) - Number(!b.href));
+const essays = feed.filter((p) => p.type === 'Essay');
 ---
 <Base title="Papers and essays | Dev Das" description="Working papers, methods and essays on AI agents, evaluation, labour and growth." here="/papers">
   <div class="wrap feedwrap">
     <h1 class="title">Papers and essays</h1>
-    <p class="intro">Papers set out a method or an argument in full. Essays are shorter and written for people building with AI now. Everything opens here, in full.</p>
-    <div class="bar">
-      <div class="chips" role="group" aria-label="Show">{['All', 'Paper', 'Essay'].map((t, i) => <button type="button" data-show={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t === 'All' ? 'All' : t + 's'}</button>)}</div>
-      <a href="https://notes.dev-das.com">Subscribe on Substack</a>
-    </div>
-    <div class="feed">
-      {feed.map((p) => (
-        <article data-type={p.type}>
-          <p class="kind"><b>{p.label}</b>{p.when && <span>{p.when}</span>}</p>
-          <h2>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h2>
-          <p class="text">{p.text}</p>
-          {p.draw && <div class="fig" aria-hidden="true" set:html={art(p.draw)} />}
-          {p.img && p.href && <a class="fig" href={p.href} tabindex="-1" aria-hidden="true"><img src={`/images/work/${p.img}.webp`} alt="" loading="lazy" /></a>}
-          {p.href && <p class="lines">{opening(p.href)}</p>}
-          {p.href && <a class="cta" href={p.href} aria-label={`Read more: ${p.title}`}>Read more</a>}
-        </article>
-      ))}
-    </div>
+    <p class="intro">Papers set out a method or an argument in full. Essays are shorter and written for people building with AI now.</p>
+    <List title="Papers" posts={papers} label="Load more papers" />
+    <List title="Essays" posts={essays} label="Load more essays" />
   </div>
 </Base>
-<script>
-  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
-  chips.forEach((c) => c.addEventListener('click', () => {
-    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-    document.querySelectorAll<HTMLElement>('[data-type]').forEach((a) => { a.hidden = c.dataset.show !== 'All' && a.dataset.type !== c.dataset.show; });
-  }));
-</script>

@@ -270,4 +270,4 @@ The first milestone is a working pilot with credible evidence, followed by a rol
 
 The operating approach, rollout sequence and illustrative examples are my synthesis. BANT and MEDDPICC are established frameworks referenced within it, not methodologies I claim to have invented. Workflow designs are implementation proposals unless explicitly identified as existing portfolio work.
 
-Prepared October 2026. Adapt the framework to the company’s customer segments, sales motion, product economics and operating constraints.
+Adapt the framework to the company’s customer segments, sales motion, product economics and operating constraints.

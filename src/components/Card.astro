@@ -1,18 +1,16 @@
 ---
 import type { Work } from '../data/work';
+import { art } from '../data/art';
 interface Props { w: Work }
 const { w } = Astro.props;
+const Tag = w.href ? 'a' : 'div';
 ---
-<a class="card" href={w.href}>
-  <span class="shot">
-    {w.img && <img src={`/images/work/${w.img}.webp`} alt={w.alt ?? `Preview of ${w.name}`} loading="lazy" />}
-    {w.code && <span class="code"><span class="file">{w.file}</span><code>{w.code}</code></span>}
-    {w.paper && <span class="sheet"><span>{w.paper}</span></span>}
-  </span>
+<Tag class="card" href={w.href}>
+  <span class="shot" aria-hidden="true" set:html={art(w.draw)} />
   <span class="copy">
     <span class="kind">{w.kind}</span>
-    <strong>{w.ask ?? w.name}</strong>
-    <span class="text">{w.ask && <b>{w.name}. </b>}{w.text}</span>
-    <span class="cta">{w.cta}</span>
+    <strong>{w.name}</strong>
+    <span class="text">{w.ask && <em>{w.ask}</em>}{w.text}</span>
+    {w.href && <span class="cta">{w.cta ?? 'Read more'}</span>}
   </span>
-</a>
+</Tag>

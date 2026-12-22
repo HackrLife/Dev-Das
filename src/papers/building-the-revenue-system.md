@@ -1,5 +1,6 @@
 ---
 title: Building the Revenue System
+sub: A practical framework for connecting marketing, product adoption, inside sales and enterprise growth.
 ---
 ## The premise
 

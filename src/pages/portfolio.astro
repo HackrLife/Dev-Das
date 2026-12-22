@@ -25,11 +25,11 @@ const fill = (mask: string) => {
 <section class="wide"><div class="panel navy">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px"><h2 class="h2">A year of work</h2><p style="margin: 0; font-size: 15px; color: var(--mute)"><span id="summary" aria-live="polite">{active} active days across growth, AI and builder work</span></p></div>
 <div style="margin-top: 22px; overflow-x: auto; scrollbar-width: none; direction: rtl">
-<div style="direction: ltr; min-width: 840px">
-<div style="display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 4px; font-size: 13px; line-height: 20px; color: var(--mute)">
+<div style="direction: ltr; min-width: 700px">
+<div style="display: grid; grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 3px; font-size: 13px; line-height: 20px; color: var(--mute)">
 {months.map(([name, col]) => <span style={`grid-row: 1; grid-column: ${col} / span 4`}>{name}</span>)}
 </div>
-<div role="img" aria-label="Activity by day over the last year, busiest from October to December" style="margin-top: 6px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 4px">
+<div role="img" aria-label="Activity by day over the last year, busiest from October to December" style="margin-top: 6px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(53, minmax(0, 1fr)); gap: 3px">
 {days.map((d) => <span class="day" data-mask={d.mask} title={d.label} style={`aspect-ratio: 1; border-radius: 3px; background: ${fill(d.mask)}`}></span>)}
 </div>
 </div>
@@ -39,10 +39,10 @@ const fill = (mask: string) => {
 </div>
 
 </div></section>
-<section class="wide" style="padding-top: 40px; padding-bottom: 64px"><div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr))">
-<a class="card" href="/growth"><span class="shot dw" aria-hidden="true" set:html={art('growth-loop')} /><span class="copy"><strong style="font-weight: 600; font-size: 24px">Growth and revenue</strong><span class="text">How companies get found, chosen, used and renewed, and how to prove what worked.</span><span class="cta">Explore</span></span></a>
-<a class="card" href="/ai"><span class="shot dw" aria-hidden="true" set:html={art('agent-system')} /><span class="copy"><strong style="font-weight: 600; font-size: 24px">AI and data science</strong><span class="text">Where agents earn their place, how to keep them safe, and what the data says.</span><span class="cta">Explore</span></span></a>
-<a class="card" href="/builder"><span class="shot dw" aria-hidden="true" set:html={art('agent-lab')} /><span class="copy"><strong style="font-weight: 600; font-size: 24px">Builder</strong><span class="text">Working software: agents, automations, evals, web apps and plug-ins you can try.</span><span class="cta">Explore</span></span></a>
+<section class="wide" style="padding-top: 40px; padding-bottom: 64px"><div class="grid">
+<a class="card" href="/growth"><span class="shot dw" aria-hidden="true" set:html={art('growth-loop')} /><span class="copy"><strong style="font-weight: 600; font-size: 21px">Growth and revenue</strong><span class="text">How companies get found, chosen, used and renewed, and how to prove what worked.</span><span class="cta">Explore</span></span></a>
+<a class="card" href="/ai"><span class="shot dw" aria-hidden="true" set:html={art('agent-system')} /><span class="copy"><strong style="font-weight: 600; font-size: 21px">AI and data science</strong><span class="text">Where agents earn their place, how to keep them safe, and what the data says.</span><span class="cta">Explore</span></span></a>
+<a class="card" href="/builder"><span class="shot dw" aria-hidden="true" set:html={art('agent-lab')} /><span class="copy"><strong style="font-weight: 600; font-size: 21px">Builder</strong><span class="text">Working software: agents, automations, evals, web apps and plug-ins you can try.</span><span class="cta">Explore</span></span></a>
 </div></section>
 <section class="col"><div style="padding: 52px 0 56px; border-top: 1px solid var(--line)">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px"><h2 class="h2">Growth and revenue</h2><a href="/growth" aria-label="Explore Growth and revenue" style="flex: none; display: inline-flex; align-items: center; min-height: 44px"><span style="padding: 5px 14px; border: 1px solid var(--line2); border-radius: 6px; font-size: 15px; color: var(--ink)">Explore</span></a></div><p style="margin: 10px 0 30px; color: var(--soft)">Every area has a framework, a mental model and an operating principle. Start with the problem you have.</p>

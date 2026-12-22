@@ -7,7 +7,8 @@ const files = import.meta.glob('../../papers/*.md', { eager: true }) as Record<s
 const opening = (href?: string) => {
   const page = files[`../../papers/${href?.split('/').pop()}.md`];
   if (!page) return '';
-  const text = page.rawContent().split(/\n\s*\n/).map((x: string) => x.trim()).filter((x: string) => x && !/^([#>|!`<\-*]|\d+\.|\[!)/.test(x)).slice(0, 6).join(' ')
+  // Stay inside the first section, so lines are never joined across a heading.
+  const text = page.rawContent().trim().replace(/^#.*\n/, '').split(/\n#{2,} /)[0].split(/\n\s*\n/).map((x: string) => x.trim()).filter((x: string) => x && !/^([#>|!`<\-*]|\d+\.|\[!)/.test(x)).slice(0, 6).join(' ')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\\([*_])/g, '$1').replace(/(\*\*|__)/g, '').replace(/(^|\W)[_*]([^_*]+)[_*](?=\W|$)/g, '$1$2').replace(/\s+/g, ' ');
   let out = '';
   for (const part of text.split(/(?<=[.?!]["”’)]*)\s+(?=["“‘]?[A-Z])/)) { if (!/[.?!]["”’)]*$/.test(part) || (out && (out + part).split(' ').length > 80)) break; out += part + ' '; }

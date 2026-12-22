@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from './Card.astro';
+import type { Work } from '../data/work';
+interface Props { title: string; meta: string; description: string; intro: string; accent: string; groups: { title: string; items: Work[] }[]; wide?: boolean }
+const { title, meta, description, intro, accent, groups, wide } = Astro.props;
+---
+<Base title={meta} description={description} here="/portfolio">
+  <div class="wrap" style={`--accent: ${accent}`}>
+    <a class="back" href="/portfolio">Portfolio</a>
+    <h1 class="title">{title}</h1>
+    <p class="intro">{intro}</p>
+    {groups.map((g) => (
+      <section class="group">
+        <h2>{g.title}</h2>
+        <div class:list={['grid', { wide }]}>{g.items.map((w) => <Card w={w} />)}</div>
+      </section>
+    ))}
+  </div>
+</Base>

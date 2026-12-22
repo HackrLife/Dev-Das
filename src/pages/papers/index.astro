@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { feed } from '../../data/work';
+---
+<Base title="Papers and essays | Dev Das" description="Working papers, methods and essays on AI agents, evaluation, labour and growth." here="/papers">
+  <div class="wrap feedwrap">
+    <h1 class="title">Papers and essays</h1>
+    <p class="intro">Papers set out a method or an argument in full, with sources. Essays are shorter and written for people building with AI now.</p>
+    <div class="bar">
+      <div class="chips" role="group" aria-label="Show">{['All', 'Paper', 'Essay'].map((t, i) => <button type="button" data-show={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t === 'All' ? 'All' : t + 's'}</button>)}</div>
+      <a href="https://notes.dev-das.com">Subscribe on Substack</a>
+    </div>
+    <div class="feed">
+      {feed.map((p) => (
+        <article data-type={p.type}>
+          <p class="kind"><b>{p.label}</b>{p.when && <span>{p.when}</span>}</p>
+          <h2>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h2>
+          <p class="text">{p.text}</p>
+          {p.img && p.href && <a class="fig" href={p.href} tabindex="-1" aria-hidden="true"><img src={`/images/work/${p.img}.webp`} alt="" loading="lazy" /></a>}
+          {p.href && <a class="cta" href={p.href} aria-label={`${p.cta ?? 'Read the essay'}: ${p.title}`}>{p.cta ?? 'Read the essay'}</a>}
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    document.querySelectorAll<HTMLElement>('[data-type]').forEach((a) => { a.hidden = c.dataset.show !== 'All' && a.dataset.type !== c.dataset.show; });
+  }));
+</script>

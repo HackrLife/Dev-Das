@@ -21,7 +21,7 @@ const { title, description, here, canonical } = Astro.props;
 <style is:global>
 :root { color-scheme: light; --bg: #ffffff; --card: #ffffff; --tint: #eef1f5; --ink: #15181c; --soft: #3d444d; --mute: #59616b; --line: #d5dae0; --line2: #c3cad3; --link: #1d3f8f; --navy: #1c2f4d; --b1: #cbd6e6; --b2: #a5b8d3; --foot: #15181c; --focus: #6f93cf; --d-bg: #eceff2; --d-ink: #1f2d3d; --d-mid: #8793a1; --d-tint: #cdd5dd; --d-acc: #2b4a73; --d-card: #ffffff; }
 :root[data-theme="dark"] { color-scheme: dark; --bg: #0f141b; --card: #161d26; --tint: #18202b; --ink: #e9edf2; --soft: #bcc5cf; --mute: #929eac; --line: #28323e; --line2: #3a4655; --link: #93b4ea; --navy: #1e3658; --b1: #2a3a52; --b2: #3b5274; --foot: #0a0e13; --focus: #93b4ea; --d-bg: #1a232e; --d-ink: #d5dde6; --d-mid: #7d8b9a; --d-tint: #34424f; --d-acc: #4a75ad; --d-card: #0f141b; }
-.col { max-width: 808px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; }
+.col { max-width: 868px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; }
 .wide { max-width: 1088px; margin: 0 auto; box-sizing: border-box; padding: 0 24px; }
 .panel { background: var(--tint); border-radius: 14px; padding: 36px 40px; }
 [data-theme="dark"] .panel { --card: #0f141b; }
@@ -52,10 +52,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .wrap { max-width: 1088px; margin: 0 auto; padding: 28px 24px 72px; box-sizing: border-box; }
 .back { display: inline-flex; align-items: center; min-height: 44px; }
 .title { margin: 12px 0 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.015em; }
-.intro { margin: 16px 0 0; max-width: 680px; font-size: 19px; color: var(--soft); }
-.head { max-width: 760px; margin: 0 auto; }
+.intro { margin: 16px 0 0; max-width: 740px; font-size: 19px; color: var(--soft); }
+.head { max-width: 820px; margin: 0 auto; }
 .group { margin-top: 60px; }
-.group > h2 { max-width: 760px; margin: 0 auto 24px; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; }
+.group > h2 { max-width: 820px; margin: 0 auto 24px; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); transition: border-color .15s, box-shadow .15s; }
 a.card:hover { text-decoration: none; border-color: var(--mute); box-shadow: 0 6px 20px rgb(21 24 28 / .1); }
@@ -68,7 +68,7 @@ a.card:hover { text-decoration: none; border-color: var(--mute); box-shadow: 0 6
 .copy .text { margin-top: 8px; font-size: 16px; color: var(--soft); }
 .copy .cta { margin-top: auto; padding-top: 16px; font-weight: 600; color: var(--link); }
 .card:hover .cta { text-decoration: underline; }
-.feedwrap, .reading { max-width: 808px; }
+.feedwrap, .reading { max-width: 868px; }
 .list { padding: 40px 0 0; }
 .list .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
 .list h2 { margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.2; }
@@ -100,7 +100,7 @@ a.row:hover strong { text-decoration: underline; }
 </head>
 <body>
 <header style="border-bottom: 1px solid var(--line)">
-<div style="max-width: 808px; box-sizing: border-box; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px">
+<div style="max-width: 868px; box-sizing: border-box; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px">
 <a href="/" style="display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); font-weight: 600"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="var(--ink)" stroke-width="2.4"><path d="M13 5.5V24"></path><path d="M10 3h6v3.4h-6z" fill="var(--ink)" stroke="none"></path><path d="M20.4 11.2A8 8 0 1 0 19.6 19.6"></path></svg>Dev Das</a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; column-gap: 26px">
 <a href="/" class="nav" aria-current={here === "/" ? "page" : undefined}>CV</a>
@@ -115,7 +115,7 @@ a.row:hover strong { text-decoration: underline; }
 <slot />
 </main>
 <footer style="background: var(--foot); color: #ffffff">
-<div style="max-width: 808px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 15px">
+<div style="max-width: 868px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 15px">
 <span>Personal work, built on my own time. Views are my own.</span>
 <span style="display: flex; flex-wrap: wrap; column-gap: 24px"><a href="https://github.com/HackrLife" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">GitHub</a><a href="https://www.linkedin.com/in/devdulal/" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">LinkedIn</a><a href="https://notes.dev-das.com" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">Substack</a><a href="https://www.hackrlife.com" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">HackrLife</a></span>
 </div>

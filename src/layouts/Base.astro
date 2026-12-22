@@ -1,0 +1,49 @@
+---
+interface Props { title: string; description: string; here?: string }
+const { title, description, here } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap">
+<style is:global>
+body { margin: 0; background: #ffffff; color: #15181c; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-text-size-adjust: 100%; }
+a { color: #1d3f8f; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #8fadea; outline-offset: 2px; }
+.nav { display: flex; align-items: center; min-height: 44px; color: #15181c; }
+.nav[aria-current] { color: #1d3f8f; font-weight: 600; }
+</style>
+</head>
+<body>
+<header style="border-bottom: 1px solid #e3e6ea">
+<div style="max-width: 1120px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px">
+<a href="/" style="display: flex; align-items: center; gap: 10px; min-height: 44px; color: #15181c; font-weight: 600"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#15181c" stroke-width="2.4"><path d="M13 5.5V24"></path><path d="M10 3h6v3.4h-6z" fill="#15181c" stroke="none"></path><path d="M20.4 11.2A8 8 0 1 0 19.6 19.6"></path></svg>Dev Das</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; column-gap: 26px">
+<a href="/" class="nav" aria-current={here === "/" ? "page" : undefined}>CV</a>
+<a href="/portfolio" class="nav" aria-current={here === "/portfolio" ? "page" : undefined}>Portfolio</a>
+<a href="/papers" class="nav" aria-current={here === "/papers" ? "page" : undefined}>Papers and essays</a>
+</nav>
+</div>
+</header>
+<main>
+<slot />
+</main>
+<footer style="background: #15181c; color: #ffffff">
+<div style="max-width: 1120px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 15px">
+<span>Personal work, built on my own time. Views are my own.</span>
+<span style="display: flex; flex-wrap: wrap; column-gap: 24px"><a href="https://github.com/HackrLife" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">GitHub</a><a href="https://www.linkedin.com/in/devdulal/" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">LinkedIn</a><a href="https://notes.dev-das.com" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">Substack</a><a href="https://www.hackrlife.com" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff">HackrLife</a></span>
+</div>
+</footer>
+</body>
+</html>
